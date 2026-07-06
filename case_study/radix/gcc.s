@@ -1,0 +1,26 @@
+movsd  -0x8(%rcx),%xmm2
+movsd  (%rcx),%xmm0
+movapd %xmm4,%xmm1
+add    %r8d,%esi
+movapd %xmm3,%xmm5
+mulsd  %xmm2,%xmm1
+mulsd  %xmm0,%xmm5
+mulsd  %xmm3,%xmm2
+mulsd  %xmm4,%xmm0
+subsd  %xmm5,%xmm1
+addsd  %xmm2,%xmm0
+movsd  (%rax),%xmm2
+subsd  %xmm1,%xmm2
+movsd  %xmm2,-0x8(%rcx)
+movsd  0x8(%rax),%xmm2
+subsd  %xmm0,%xmm2
+movsd  %xmm2,(%rcx)
+addsd  (%rax),%xmm1
+addsd  0x8(%rax),%xmm0
+add    %rdi,%rcx
+movsd  %xmm1,(%rax)
+movsd  %xmm0,0x8(%rax)
+add    %rdi,%rax
+cmp    %esi,%ebx
+jg     d9e0 
+

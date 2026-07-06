@@ -1,0 +1,25 @@
+lea    -0x1(%rcx),%esi
+movslq %esi,%rsi
+movslq %ecx,%rcx
+movsd  (%r14,%rcx,8),%xmm3
+movapd %xmm3,%xmm4
+xorpd  %xmm0,%xmm4
+movsd  (%r14,%rsi,8),%xmm5
+unpcklpd %xmm5,%xmm4
+mulpd  %xmm2,%xmm4
+unpcklpd %xmm3,%xmm5
+mulpd  %xmm1,%xmm5
+addpd  %xmm4,%xmm5
+movupd 0x0(%r13),%xmm3
+movapd %xmm3,%xmm4
+subpd  %xmm5,%xmm4
+movlpd %xmm4,(%r14,%rsi,8)
+movhpd %xmm4,(%r14,%rcx,8)
+addpd  %xmm3,%xmm5
+movupd %xmm5,0x0(%r13)
+add    %r8,%rbp
+add    %edi,%ecx
+add    %r9,%r13
+cmp    %rax,%rbp
+jl     def0
+

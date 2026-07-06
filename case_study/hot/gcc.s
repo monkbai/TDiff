@@ -1,0 +1,26 @@
+vmovupd 0x0(%r13,%rax,1),%ymm8
+vmovupd (%r12,%rax,1),%ymm7
+vmovupd (%rbx,%rax,1),%ymm6
+vmovupd (%r11,%rax,1),%ymm0
+vaddpd %ymm8,%ymm7,%ymm2
+vmulpd (%r10,%rax,1),%ymm8,%ymm8
+vaddpd %ymm3,%ymm2,%ymm2
+vaddpd %ymm6,%ymm2,%ymm2
+vaddpd %ymm0,%ymm2,%ymm2
+vfmsub132pd (%rdx,%rax,1),%ymm8,%ymm2
+vfnmadd132pd (%r9,%rax,1),%ymm2,%ymm7
+vfnmadd132pd (%r8,%rax,1),%ymm7,%ymm6
+vfnmadd132pd (%rcx,%rax,1),%ymm6,%ymm0
+vmovupd %ymm0,(%rsi,%rax,1)
+vmulpd (%rdx,%rax,1),%ymm0,%ymm0
+add    $0x20,%rax
+vaddsd %xmm0,%xmm1,%xmm1
+vunpckhpd %xmm0,%xmm0,%xmm6
+vextractf128 $0x1,%ymm0,%xmm0
+vaddsd %xmm6,%xmm1,%xmm1
+vaddsd %xmm0,%xmm1,%xmm1
+vunpckhpd %xmm0,%xmm0,%xmm0
+vaddsd %xmm0,%xmm1,%xmm1
+cmp    %rax,%rdi
+jne    26f0
+
